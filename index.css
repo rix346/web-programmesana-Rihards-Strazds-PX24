@@ -64,11 +64,15 @@ table {
 }
 
 nav {
-    background-color: rgb(129, 156, 156);
+    background-color: #819c9c;
     border-radius: 5px;
     border: 2px solid rgb(96, 96, 75);
 }
 
 img {
     display: block;
+}
+
+footer {
+    color: rgba(0, 0, 0, 0.838);
 }
