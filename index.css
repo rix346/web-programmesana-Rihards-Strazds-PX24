@@ -41,10 +41,13 @@ section {
     width: 280px;
     padding: 15px;
     border: 4px solid whitesmoke;
-    border-radius: 15px;
-    margin-right: 91px; /* horizontals platums 4*2 + 15*2 + 280 = 318 */
-    margin-left: 91px; /* borders + paddings + content */
-    margin-top: 30px;
+    border-radius: 15px; /* ar content box */
+    margin-right: auto; /* horizontals platums 4*2 + 15*2 + 280 = 318 */
+    margin-left: auto; /* borders + paddings + content */
+    margin-top: 30px; /* ar border box*/
+    box-sizing: border-box; /* border-box samazina content width no 280 uz 242 */
+    /* border box maina width nozimi, width tagad nosaka kopejo izmenru nevis tikai content izmeru */
+    /* content platums 280 - 15*2 - 4*2 = 242, kopejais platums ir 280 */
 }
 
 table {
