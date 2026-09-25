@@ -30,6 +30,13 @@ h2 {
     font-size: 14;
 }
 
+section {
+    border : 2px solid whitesmoke;
+    border-radius: 15px;
+    padding-bottom: 20px;
+    margin: 10px;
+}
+
 table {
     margin-right: auto;
     margin-left: auto;
