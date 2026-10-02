@@ -104,12 +104,49 @@ nav {
     background-color: #819c9c;
     border-radius: 5px;
     border: 2px solid rgb(96, 96, 75);
+    display: inline-block;
+    margin-right: 50px;
+    margin-left: 50px;
+    padding: 10px;
 }
 
 img {
     display: block;
+    margin: 0 auto; /*nestrada ja display nav block, jo auto ar inline nredz brivo vietu pa labi un uzliek margin 0*/
+    max-width: 100%;
 }
 
 footer {
     color: rgba(0, 0, 0, 0.838);
 }
+
+/*
+Display Block examples - header, img (I set it to block last week), main
+Inline examples - br, img (by default), h1
+
+*/
+ .izcelts {
+    display: inline-block; /*kad display bija inline, tas nepalika lielaks par content kas ieksa*/
+    width: 200px; /*ka inline-block elements uzdrikstas palikt lielaks par content un aizment height un width*/
+    height: 40px;
+ }
+
+ label {
+    display: block;
+ }
+
+ .display-none { /*abi padara elementu neredzamu*/
+    display: none; /*neaiznem vietu uz lapas*/
+ }
+
+ .visibility-hidden {
+    visibility: hidden; /*aiznem savu vietu uz lapas*/
+ }
+
+/*
+Block - sakas jauna rinda, width height strada, visas rindas garuma
+Inline - sakas aiz pedeja elementa taja pasa rinda ja iespejams, width height ir tads lai content butu vieta, tik cik content vajaga
+Inline-Block - tiesi ta pat ka Inline bet var but izmers kurs nesabruk ja content ir mazaks par to
+
+
+*/
