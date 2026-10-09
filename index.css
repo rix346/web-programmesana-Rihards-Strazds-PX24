@@ -2,6 +2,14 @@
     font-family: 'Times New Roman', Times, serif;
 }
 
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
 body {
     background-color: gray;
 }
@@ -38,7 +46,7 @@ section {
 }
 
 .manual-sized-article {
-    width: 280px;
+    width: auto;
     padding: 15px;
     border: 4px solid whitesmoke;
     border-radius: 15px; /* ar content box */
@@ -63,8 +71,12 @@ table {
     padding: 50px;
 }
 
-.nav-item, .nav-title, .nav-list {
-    display: inline-block;
+.nav-list {
+    display: flex; /*flex ir vizuali dabu tadu pasu rezultatu ka inline-block bet konteiners kontrole elementu gap nevis katrs elements pats par sevi*/
+    gap: 12px; /*inline-block rādīja HTML atstarpes kā tekstu, flex tās ignorē, tāpēc attālumu nosaka tikai gap.*/
+    flex-wrap: wrap;
+    list-style-type: none;
+    padding-left: 0px;
 }
 
 .nav-item {
@@ -87,8 +99,6 @@ form {
 }
 
 .nav-item {
-    margin-right: auto;
-    margin-left: auto;
     border-radius: 10px;
     padding: 5px;
 }
@@ -104,11 +114,15 @@ nav {
     background-color: #819c9c;
     border-radius: 5px;
     border: 2px solid rgb(96, 96, 75);
-    display: inline-block;
-    margin-right: 50px;
-    margin-left: 50px;
+    display: block;
+    margin-right: 0px;
+    margin-left: 0px;
     padding: 10px;
 }
+
+
+
+
 
 img {
     display: block;
