@@ -1,0 +1,36 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, sans-serif;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+#zina {
+    color: red;
+}
+
+#saraksts {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+#saraksts li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid black;
+    border-radius: 5px;
+    padding: 8px;
+    margin-bottom: 6px;
+    cursor: pointer;
+}
+
+li.izdarits {
+    text-decoration: line-through;
+    color: gray;
+}
