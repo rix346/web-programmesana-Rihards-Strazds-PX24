@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- N8 #1: bez viewport rindas innerWidth 390px platumā bija 980, lapa bija sīka un attālināta.
+         ar viewport rindu innerWidth ir 390 un lapa izskatās normāli -->
+    <meta name="description" content="Rihards Strazds - profila lapa">
+    <link rel="stylesheet" href="style.css">
+    <title>Rihards Strazds - profils</title>
+</head>
+<body>
+    <header>
+        <div class="logo">Rihards Strazds</div>
+        <nav>
+            <ul>
+                <li><a href="#par-mani">Par mani</a></li>
+                <li><a href="#grafiks">Grafiks</a></li>
+                <li><a href="#galerija">Galerija</a></li>
+                <li><a href="#kontakti">Kontakti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1 id="galvenais-virsraksts">Sveiki, esmu Rihards</h1>
+
+        <section id="par-mani">
+            <h2>Par mani</h2>
+            <article class="vizitkarte">
+                <img src="image.png" alt="Datora ekrāns ar Python kodu tumšā redaktorā">
+                <div class="vizitkarte-teksts">
+                    <h3>Rihards Strazds</h3>
+                    <p class="loma">Programmēšanas students</p>
+                    <p>Mācos arodskolā Rīgā. Šogad apgūstu HTML, CSS un JavaScript.</p>
+                    <a class="poga" href="#kontakti">Sazināties</a>
+                </div>
+            </article>
+
+            <h3>Mani hobiji</h3>
+            <ul>
+                <li><span class="izcelts">Programmēšana</span></li>
+                <li>Sports</li>
+                <li>Ceļošana</li>
+            </ul>
+        </section>
+
+        <article class="kartite">
+            <h2>Jaunumi</h2>
+            <p id="sveiciens" class="teksts">Šoruden sāku mācīties tīmekļa izstrādi.</p>
+            <p>Uztaisīju šo lapu, uzdevumu sarakstu un hobiju sarakstu ar <b>JavaScript</b>.</p>
+        </article>
+
+        <aside>
+            <h2>Īsumā</h2>
+            <ul>
+                <li>Kurss: 3.</li>
+                <li>Valodas: latviešu, angļu</li>
+                <li>GitHub: rix346</li>
+            </ul>
+        </aside>
+
+        <section id="grafiks">
+            <h2>Mans grafiks</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Diena</th>
+                        <th>Pieejams</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Pirmdiena</td>
+                        <td>8.00-16.00</td>
+                    </tr>
+                    <tr>
+                        <td>Otrdiena</td>
+                        <td>8.00-16.00</td>
+                    </tr>
+                    <tr>
+                        <td>Trešdiena</td>
+                        <td>8.00-16.00</td>
+                    </tr>
+                    <tr>
+                        <td>Ceturtdiena</td>
+                        <td>8.00-16.00</td>
+                    </tr>
+                    <tr>
+                        <td>Piektdiena</td>
+                        <td>8.00-14.00</td>
+                    </tr>
+                    <tr>
+                        <td>Sestdiena</td>
+                        <td>Nav pieejams</td>
+                    </tr>
+                    <tr>
+                        <td>Svētdiena</td>
+                        <td>9.00-14.00</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="izcelts">Brīvdienās atbildu lēnāk.</p>
+        </section>
+
+        <section id="galerija">
+            <h2>Galerija</h2>
+            <div class="galerija">
+                <img class="liela" src="galerija/1.jpg" alt="Violeti kalni saulrietā ar oranžām debesīm">
+                <img src="galerija/2.jpg" alt="Bāka ar sarkanām un baltām svītrām jūras krastā">
+                <img src="galerija/3.jpg" alt="Egļu mežs ezera krastā">
+                <img src="galerija/4.jpg" alt="Pilsētas mājas naktī ar apgaismotiem logiem un mēnesi">
+                <img src="galerija/5.jpg" alt="Koks ar dzeltenām rudens lapām pļavā">
+                <img src="galerija/6.jpg" alt="Burulaiva jūrā skaidrā dienā">
+                <img src="galerija/7.jpg" alt="Krāsains gaisa balons zilās debesīs">
+                <img src="galerija/8.jpg" alt="Datora ekrāns ar programmas kodu">
+            </div>
+        </section>
+
+        <section id="kontakti">
+            <h2>Kontakti</h2>
+            <form>
+                <label for="vards">Vārds</label>
+                <input type="text" id="vards" name="vards">
+
+                <label for="epasts">E-pasts</label>
+                <input type="email" id="epasts" name="epasts">
+
+                <label for="sazina">Kā ar tevi sazināties?</label>
+                <select id="sazina" name="sazina">
+                    <option>E-pastā</option>
+                    <option>Pa telefonu</option>
+                </select>
+
+                <label for="zinojums">Ziņojums</label>
+                <textarea id="zinojums" name="zinojums" rows="4"></textarea>
+
+                <button type="submit">Sūtīt</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Rihards Strazds</p>
+        <p>GitHub: <a href="https://github.com/rix346">rix346</a> | <a href="../index.html">Uz sākumlapu</a></p>
+    </footer>
+</body>
+</html>

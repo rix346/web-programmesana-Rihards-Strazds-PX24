@@ -1,0 +1,429 @@
+/* ========== N3 / N4: pamati ========== */
+
+body {
+    margin: 0;
+    font-family: Tahoma, Verdana, sans-serif;
+    color: rgb(34, 34, 34);
+    background-color: #eef2f6;
+}
+
+/* N4 #3: virsrakstiem cits fonts nekā tekstam */
+h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+#galvenais-virsraksts {
+    color: #1a5fb4;
+    text-align: center;
+    /* font-size: 40px; */
+    /* font-size: 2.5rem; */
+    /* font-size: 8vw; */
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
+}
+/* N8 #5: chrome fonts Very large. px virsraksti palika tikpat lieli, bet rem
+   izauga līdzi (2.5rem = 60px, jo 1rem tad ir 24px). rem ņem vērā lietotāja iestatījumu.
+   N8 #6: 8vw 1280px platumā = 102.4px, 320px platumā = 25.6px. par lielu un par mazu.
+   clamp(1.75rem, 8vw, 2.5rem): mazākais 1.75rem (28px), parasti 8vw, lielākais 2.5rem (40px) */
+
+h2 {
+    font-size: 1.5rem; /* bija 24px */
+}
+
+/* N3 #8 kaskāde */
+h2 {
+    color: #1a5fb4;
+}
+h2 {
+    color: #0d3b75;
+}
+/* uzvar otrais h2, jo selektori ir vienādi un tas ir zemāk failā.
+   DevTools pirmais ir pārsvītrots */
+
+p {
+    line-height: 1.6;
+}
+
+/* N3 #9 specifiskums. visi trīs trāpa vienam elementam <p id="sveiciens" class="teksts"> */
+p {
+    color: rgb(34, 34, 34);
+}
+.teksts {
+    color: green;
+}
+#sveiciens {
+    color: #1a5fb4;
+}
+/* uzvar #sveiciens. ID ir specifiskāks par klasi, klase par elementu (1,0,0 > 0,1,0 > 0,0,1).
+   secībai failā te nav nozīmes, ID uzvarētu arī tad, ja būtu augstāk.
+   ja .teksts pieliek !important, uzvar klase, lai gan ID ir specifiskāks. bieži to lietot
+   nevajag, jo tad to var pārsist tikai ar citu !important un pēc tam nav saprotams, kas strādā */
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+section {
+    background-color: white;
+    border: 2px solid #c5d0dc;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+header {
+    background-color: #1a5fb4;
+    color: white;
+}
+
+footer {
+    background-color: #dde3ea;
+    text-align: center;
+    padding: 10px 15px;
+}
+
+aside {
+    background-color: white;
+    border-left: 4px solid #1a5fb4;
+    padding: 5px 15px;
+    margin-bottom: 20px;
+}
+
+/* N3 #3: klase uz span un uz p */
+.izcelts {
+    background-color: #fff3b0;
+}
+
+/* N4 #8 un #9 */
+.kartite {
+    width: 280px;
+    max-width: 100%; /* N8 #2 */
+    padding: 15px;
+    border: 4px solid #1a5fb4;
+    border-radius: 10px;
+    margin: 0 auto 20px;
+    background-color: white;
+    box-sizing: border-box;
+}
+/* N4 #8: bez border-box platums ir 280 + 15*2 + 4*2 = 318px
+   N4 #9: ar border-box kopā ir 280px, bet saturam paliek 280 - 30 - 8 = 242px.
+   width tagad nozīmē visu kasti, ne tikai saturu */
+
+table {
+    border-collapse: collapse;
+    margin: 0 auto;
+}
+
+th, td {
+    border: 1px solid #8a99ab;
+    padding: 6px 12px;
+}
+
+th {
+    background-color: #1a5fb4;
+    color: white;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #eef2f6;
+}
+
+/* N3 #7: e-pasta lauks atšķiras no vārda lauka bez klases */
+input[type="email"] {
+    border: 2px solid #1a5fb4;
+    background-color: #f5f9ff;
+}
+
+input, select, textarea {
+    padding: 6px;
+    font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 3px solid orange;
+}
+/* ejot ar Tab var redzēt, kurā laukā tu esi. palīdz tiem, kas lieto tikai tastatūru */
+
+
+/* ========== N5: display ========== */
+
+/* N5 #1 (DevTools > Computed > display)
+   block: header, section, p
+   inline: span, b, a (kājenē) */
+
+/* N5 #2, aizstāts ar flex N6 #1
+nav li {
+    display: inline-block;
+    margin-right: 10px;
+}
+*/
+
+nav a {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background-color: white;
+    color: #1a5fb4;
+    text-decoration: none;
+}
+
+nav a:hover {
+    background-color: #d6e4f5;
+}
+
+/* N5 #3 */
+span.izcelts {
+    display: inline-block;
+    width: 200px;
+    height: 40px;
+    line-height: 40px;
+}
+/* kamēr span bija inline, width un height neko nemainīja, tas bija tik plats cik teksts.
+   ar inline-block tas paliek tajā pašā rindā, bet izmēri strādā */
+
+/* N5 #4, aizstāts ar flex N6 #7
+label {
+    display: block;
+    margin-top: 10px;
+}
+input, select, textarea {
+    width: 250px;
+}
+button {
+    display: block;
+    margin-top: 10px;
+}
+*/
+
+/* N5 #5 */
+img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+}
+/* kamēr img bija inline, margin: 0 auto nestrādāja. inline elements stāv teksta rindā
+   un auto malas tam ir 0. block elements aizņem visu rindu, tāpēc auto sadala brīvo
+   vietu abās pusēs */
+
+/* N5 #6 (pārbaudīju, atstāju komentārā)
+aside {
+    display: none;
+}
+.kartite {
+    visibility: hidden;
+}
+display: none - elements pazūd pilnībā, nākamie pabīdās uz augšu tā vietā
+visibility: hidden - elements nav redzams, bet tukšā vieta paliek */
+
+/* N5 #7
+block:        a) sākas jaunā rindā - jā   b) width/height strādā - jā   c) visā vecāka platumā
+inline:       a) nē                       b) nē                         c) tik plats cik saturs
+inline-block: a) nē                       b) jā                         c) tik plats cik saturs */
+
+
+/* ========== N6: flexbox ========== */
+
+/* N6 #1 */
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+/* N5 sprauga pazuda. ar inline-block atstarpe starp </li> un <li> HTML kodā
+   rādījās kā teksta atstarpe. flex konteinerā tā netiek rādīta, attālumu nosaka tikai gap */
+
+/* N6 #2 */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px 20px;
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+/* N6 #3, ar nav ul { width: 500px; }
+   flex-start - visas saites pa kreisi
+   center - visas vidū
+   space-between - pirmā pie kreisās malas, pēdējā pie labās, starp tām vienādas atstarpes
+   space-around - katrai saitei vienāda atstarpe abās pusēs, malās tā sanāk uz pusi mazāka
+   bez width ul ir tikai tik plats, cik saites + gap. brīvas vietas nav, tāpēc nekas nemainās */
+
+/* N6 #4 */
+.vizitkarte {
+    display: flex;
+    flex-wrap: wrap; /* N6 #6 */
+    align-items: center; /* N6 #5 */
+    gap: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    margin-bottom: 15px;
+}
+
+.vizitkarte img {
+    width: 160px;
+}
+
+.vizitkarte h3 {
+    margin-top: 0;
+}
+
+.loma {
+    font-style: italic;
+}
+
+.poga {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background-color: #1a5fb4;
+    color: white;
+    text-decoration: none;
+}
+
+/* N6 #5: ar stretch attēls izstiepās visā kartītes augstumā un sabojājās proporcijas.
+   flex-start - attēls augšā, center - vertikāli vidū. atstāju center.
+   justify-content kustina pa galveno asi (row - horizontāli),
+   align-items pa šķērsasi (row - vertikāli) */
+
+/* N6 #6 */
+.vizitkarte-teksts {
+    flex: 1 1 220px;
+}
+/* 1 - grow, drīkst izplesties un aizņemt brīvo vietu
+   1 - shrink, drīkst sarauties
+   220px - basis, sākuma platums
+   390px platumā rindā nav vietas 160px attēlam + 20px gap + 220px tekstam,
+   tāpēc wrap pārnes tekstu nākamajā rindā */
+
+/* N6 #7 */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 300px;
+}
+
+form button {
+    align-self: flex-start;
+    padding: 8px 16px;
+}
+/* lauki ir vienā platumā bez width, jo column režīmā align-items pēc noklusējuma
+   ir stretch un visi izstiepjas līdz 300px. poga arī izstiepās, align-self: flex-start
+   to atstāj tikai tik platu, cik teksts */
+
+/* N6 #8
+row:    galvenā ass horizontāla, šķērsass vertikāla.
+        justify-content kustina pa kreisi/labi, align-items augšā/lejā
+column: galvenā ass vertikāla, šķērsass horizontāla.
+        justify-content kustina augšā/lejā, align-items pa kreisi/labi */
+
+
+/* ========== N7: grid ========== */
+
+.galerija {
+    display: grid;
+    /* grid-template-columns: repeat(4, 1fr); */
+    /* grid-template-columns: 200px 200px 200px 200px; */
+    /* grid-template-columns: 2fr 1fr 1fr 1fr; */
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.galerija img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* N7 #6, pārcelts uz @media N8 #4
+.galerija .liela {
+    grid-column: 1 / 3;
+    grid-row: 1 / 3;
+    height: 100%;
+}
+*/
+
+/* N7 #1: rindas nenorādīju, bet 8 attēli 4 kolonnās neietilpst vienā rindā,
+   tāpēc grid pats uztaisīja otru rindu
+   N7 #2: fr dala brīvo vietu. 2fr 1fr 1fr 1fr pirmā kolonna 2x platāka par citām.
+   ar 200px kolonnas ir vismaz 4*200 + gap, tas ir vairāk par 390, tāpēc ritjosla.
+   1fr sarūk līdz tam, cik vietas ir
+   N7 #3: stāvais attēls ar aspect-ratio 4/3 bija saspiests. object-fit: cover to
+   vairs nesaspiež, bet nogriež augšu un apakšu, tās vairs neredz
+   N7 #4: 1280 - 5 kolonnas, 600 - 3 kolonnas, 390 - 2 kolonnas.
+   150px ir mazākais kolonnas platums, 1fr - lielākais, sadala atlikušo vietu vienādi
+   N7 #5: ar 2 attēliem auto-fill atstāj tukšās kolonnas un attēli paliek mazi.
+   auto-fit tukšās kolonnas saspiež līdz 0 un 2 attēli izplešas visā platumā
+   N7 #6: pārējie attēli nostājās apkārt lielajam brīvajās šūnās. ar flexbox to nevar,
+   jo flex kārto tikai vienā virzienā, rindu vai kolonnu, ne abus uzreiz */
+
+/* N7 #7
+navigācija - flex, saites vienā rindā (vienā virzienā)
+vizītkarte - flex, attēls un teksts blakus
+forma - flex column, lauki viens zem otra
+galerija - grid, vajag gan kolonnas, gan rindas, divos virzienos */
+
+
+/* ========== N8: responsīvais dizains ========== */
+
+/* N8 #2: 320px platumā vietas ir tikai vienai galerijas kolonnai, bet lielais attēls
+   prasa līnijas 1 / 3, tāpēc grid pielika otru šauru kolonnu (150px un 96px) un attēli
+   sanāca dažādos izmēros. navigācijas pogas sabira nevienādās rindās.
+   kartīte 1280px platumā ir 280px, 320px platumā arī 280px (vieta vēl pietiek) */
+
+/* N8 #3 */
+@media (max-width: 600px) {
+    nav {
+        width: 100%;
+    }
+
+    nav ul {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    nav a {
+        display: block;
+        text-align: center;
+    }
+}
+/* noteikumi iekš @media strādā tikai tad, ja nosacījums ir patiess,
+   te kad logs ir 600px vai šaurāks */
+
+/* N8 #4 mobile-first */
+@media (min-width: 600px) {
+    .galerija .liela {
+        grid-column: 1 / 3;
+        grid-row: 1 / 3;
+        height: 100%;
+    }
+}
+/* max-width - strādā līdz šim platumam (šaurākiem ekrāniem)
+   min-width - strādā no šī platuma uz augšu (platākiem)
+   tagad stils ārpus @media ir telefonam, lielais attēls tikai platākā ekrānā */
+
+/* N8 #7: 320, 390, 768 un 1280 platumā nav horizontālas ritjoslas
+
+   bez @media                          | ar @media
+   ------------------------------------|----------------------------------------
+   header flex-wrap (N6)               | navigācija 2x2 telefonā (N8 #3)
+   vizītkarte flex-wrap + flex (N6)    | lielais attēls tikai no 600px (N8 #4)
+   galerija auto-fit + minmax (N7)     |
+   virsraksts ar clamp (N8 #6)         |
+   kartīte max-width: 100% (N8 #2)     |
+
+   bez @media iztiek tur, kur elements pats var pārkārtoties pēc vietas.
+   @media vajag, kad mazam ekrānam vajag citu noteikumu (cits izkārtojums navigācijai,
+   lielais attēls ar fiksētām līnijām 1 / 3 mazā režģī salauž kolonnas) */

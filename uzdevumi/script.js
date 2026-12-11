@@ -3,16 +3,14 @@ let uzdevumi = [
     { teksts: "Pabeigt N13 uzdevumu", izdarits: false },
     { teksts: "Izlabot CSS stilus", izdarits: false },
 ];
+// viens masīvs ar objektiem, jo teksts un izdarits ir kopā vienā elementā.
+// ar diviem masīviem pēc splice būtu jāatceras izdzēst no abiem,
+// citādi ķeksīši nobīdās pie cita uzdevuma
 
 const saglabatie = localStorage.getItem("n13-uzdevumi");
 if (saglabatie !== null) {
     uzdevumi = JSON.parse(saglabatie);
 }
-
-console.log(uzdevumi.length, uzdevumi[0], uzdevumi[0].teksts, uzdevumi[1].izdarits);
-// Viens masīvs ar objektiem, ne divi masīvi: teksts un izdarits paliek kopā
-// pie tā paša elementa - splice/push vienā masīvā nevar izsaukt divu masīvu
-// indeksus nesaskanā, kā tas var notikt ar divām paralēlām kolekcijām.
 
 const ievade = document.getElementById("jauns");
 const poga = document.getElementById("pievienot");
@@ -46,12 +44,17 @@ function zimetSarakstu() {
             uzdevumi.splice(i, 1);
             zimetSarakstu();
         });
+        // bez stopPropagation klikšķis uz Dzēst uzpeld līdz li. pēc splice uzdevumi[i]
+        // jau ir nākamais uzdevums, tāpēc tas pats nosvītrojās. dzēšot pēdējo,
+        // uzdevumi[i] ir undefined un Console sarkana kļūda
         li.appendChild(dzestPoga);
 
         li.addEventListener("click", function () {
             uzdevumi[i].izdarits = !uzdevumi[i].izdarits;
             zimetSarakstu();
         });
+        // ar tikai li.classList.toggle("izdarits") svītra pazuda, kad pievienoju jaunu
+        // uzdevumu. zimetSarakstu() zīmē visu no masīva, bet masīvā izdarits palika false
 
         saraksts.appendChild(li);
     }
@@ -60,6 +63,8 @@ function zimetSarakstu() {
 
     localStorage.setItem("n13-uzdevumi", JSON.stringify(uzdevumi));
 }
+// bez JSON.stringify Application rādīja [object Object],[object Object],...
+// pēc F5 JSON.parse meta kļūdu (nav derīgs JSON) un lapa palika tukša
 
 poga.addEventListener("click", function () {
     const teksts = ievade.value.trim();
@@ -84,8 +89,6 @@ ievade.addEventListener("keydown", function (event) {
 });
 
 dzestIzdaritosPoga.addEventListener("click", function () {
-    // No beigām uz priekšu, lai splice nemaina priekšā esošo elementu indeksus,
-    // kamēr cilpa pie tiem vēl nav tikusi.
     for (let i = uzdevumi.length - 1; i >= 0; i--) {
         if (uzdevumi[i].izdarits) {
             uzdevumi.splice(i, 1);
@@ -93,8 +96,10 @@ dzestIzdaritosPoga.addEventListener("click", function () {
     }
     zimetSarakstu();
 });
+// no beigām, jo splice pabīda nākamos elementus uz priekšu.
+// ejot no sākuma ar diviem izdarītiem pēc kārtas, otrais tika izlaists
 
 zimetSarakstu();
 
-// localStorage ir pārlūka/ierīces lokāls - telefona un datora pārlūkiem ir
-// atšķirīgs storage, tāpēc telefonā pievienots uzdevums datorā nav redzams.
+// telefonā pievienots uzdevums datorā neparādās. localStorage glabājas katrā
+// pārlūkā atsevišķi, uz serveri nekas netiek sūtīts

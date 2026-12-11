@@ -1,0 +1,49 @@
+/* tā pati krāsu shēma kā profilam */
+
+body {
+    margin: 0;
+    font-family: Tahoma, Verdana, sans-serif;
+    color: rgb(34, 34, 34);
+    background-color: #eef2f6;
+}
+
+h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #1a5fb4;
+}
+
+main {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: white;
+    border: 2px solid #c5d0dc;
+    border-radius: 10px;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    margin-bottom: 10px;
+}
+
+a {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background-color: #1a5fb4;
+    color: white;
+    text-decoration: none;
+}
+
+a:hover {
+    background-color: #0d3b75;
+}
+
+footer {
+    text-align: center;
+    color: #4a5868;
+}

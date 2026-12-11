@@ -1,7 +1,6 @@
-
 console.log("script.js ir pieslēgts");
-// Skripts ir ievietots body beigās, lai HTML elementi būtu izveidoti DOM-ā pirms
-// JS tos mēģina atrast ar getElementById - citādi tie būtu null.
+// skripts ir body beigās, lai HTML elementi jau būtu ielādēti, kad JS tos meklē.
+// ja skripts būtu head, getElementById vēl neko neatrastu
 
 const ievade = document.getElementById("jauns");
 const poga = document.getElementById("pievienot");
@@ -9,7 +8,8 @@ const zina = document.getElementById("zina");
 const saraksts = document.getElementById("saraksts");
 
 console.log(ievade, poga, zina, saraksts);
-// Ja tādas id nav, getElementById atgriež null.
+// ja tāda id nav (piem. kļūda vienā burtā), getElementById atgriež null.
+// Console tad rāda: Cannot read properties of null (reading 'addEventListener')
 
 poga.addEventListener("click", function () {
     const teksts = ievade.value.trim();
@@ -24,9 +24,9 @@ poga.addEventListener("click", function () {
 
     const span = document.createElement("span");
     span.textContent = teksts;
-    // textContent lietotāja tekstam, lai pārlūks to parādītu kā parastu tekstu, ne
-    // kā HTML kodu (piem. "<b>tests</b>" paliktu redzams kā teksts, nevis treknraksts) -
-    // innerHTML ļautu lietotājam ieviest savu HTML/skriptu (drošības risks).
+    // ar textContent <b>tests</b> parādās kā parasts teksts.
+    // ar innerHTML tas kļuva trekns, jo pārlūks to nolasa kā HTML kodu.
+    // lietotāja tekstam textContent, citādi var ielikt lapā savu HTML vai skriptu
 
     const dzestPoga = document.createElement("button");
     dzestPoga.type = "button";
@@ -38,10 +38,11 @@ poga.addEventListener("click", function () {
     li.appendChild(span);
     li.appendChild(dzestPoga);
 
-    li.addEventListener("click", function (e) {
-        if (e.target === dzestPoga) return;
+    li.addEventListener("click", function (event) {
+        if (event.target === dzestPoga) return;
         li.classList.toggle("izdarits");
     });
+    // otrais klikšķis klasi noņem, svītra pazūd
 
     saraksts.appendChild(li);
 
@@ -49,6 +50,12 @@ poga.addEventListener("click", function () {
     ievade.focus();
 });
 
-// F5: saraksts pazūd, paliek tikai sākotnēji HTML-ā ierakstītais (tukšs).
-// Uzdevumi eksistēja tikai DOM-ā (atmiņā), nekas netika saglabāts (piem. localStorage),
-// tāpēc pēc lapas pārlādes tie ir pazuduši.
+// Enter laukā strādā kā poga
+ievade.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+        poga.click();
+    }
+});
+
+// pēc F5 saraksts ir tukšs. uzdevumi bija tikai lapā, nekur netika saglabāti,
+// un lapa ielādējas no jauna no index.html, kur ul ir tukšs
