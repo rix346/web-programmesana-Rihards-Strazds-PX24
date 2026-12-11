@@ -1,3 +1,4 @@
+
 console.log("script.js ir pieslēgts");
 // Skripts ir ievietots body beigās, lai HTML elementi būtu izveidoti DOM-ā pirms
 // JS tos mēģina atrast ar getElementById - citādi tie būtu null.
